@@ -4,7 +4,7 @@
 
 ![合成练习板布局](demo.svg)
 
-[下载预览版](https://github.com/daxiang18/jlcbuju.skill/releases/tag/v0.1.0) · [技能说明](jlcbuju/SKILL.md) · [示例输入](jlcbuju/examples/demo.json)
+[下载预览版](https://github.com/daxiang18/jlcbuju.skill/releases/tag/v0.2.0) · [技能说明](jlcbuju/SKILL.md) · [示例输入](jlcbuju/examples/demo.json)
 
 ## 选择使用方式
 
@@ -36,8 +36,19 @@ python -m unittest -v
 
 打开 routing/board.svg 查看预览，读取 routing/plan.json 核对结果。例中 U1.4 有意留空，四个网络均能在示例网格中连接。红色区域禁止放置及布线。修改示例时请参照[字段和算法限制](jlcbuju/SKILL.md#离线计算)。
 
+## 网表比对练习
+
+在仓库根目录运行下方命令。示例故意加入采样网络误接地和接口脚错配，应列出四处差异，退出码为 2。将第二个输入换成同一参考文件应返回空列表和 0。
+
+~~~sh
+python jlcbuju/scripts/compare.py jlcbuju/examples/reference.json jlcbuju/examples/fault.json
+~~~
+
+[逐脚比对与故障复盘](jlcbuju/SKILL.md#逐脚比对与故障复盘)覆盖漏脚、错网、重孔、板外孔、地脚断连、泪滴与重铺后的检查。
+
 ## 验证边界
 
 自动计算从结构化 JSON 开始。题面识别、原理图绘制、真实封装、铜皮、丝印、保存与复开检查需要使用相应工具完成。脚本不读写 EDA 工程，不连接网络。整数毫米网格仅适用于教学，不能验证真实电气间距或可制造性。示例为合成数据，无官方试题、评分承诺或官方授权关系。请遵守考试规则。
 
 MIT 许可证。欢迎携带可公开的最小 JSON 样例及预期结果反馈问题。
+

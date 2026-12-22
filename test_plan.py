@@ -51,3 +51,12 @@ class TestPlan(unittest.TestCase):
         self.d["limits"][0][2] = 0
         with self.assertRaises(ValueError):
             plan(self.d)
+
+    def test_compare(self):
+        from jlcbuju.scripts.compare import audit, unique
+        a,b = [json.loads(Path("jlcbuju/examples/"+n+".json").read_text()) for n in ("reference","fault")]
+        self.assertEqual(audit(a,a),[])
+        self.assertEqual(len(audit(a,b)),4)
+        self.assertEqual([r["issue"] for r in audit({"A.1":None},{"B.1":None})],["missing","extra"])
+        with self.assertRaises(ValueError):
+            unique([("A.1",None),("A.1","GND")])
