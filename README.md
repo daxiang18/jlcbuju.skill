@@ -1,10 +1,42 @@
+<div align="center">
+
 # jlcbuju.skill
+**嘉立创 EDA · PCB Layout 练习助手**
 
-嘉立创 EDA PCB Layout 考试练习助手。给定板框、封装外形、引脚偏移和网络表，自动生成布局坐标、单层网格走线草案和 SVG 预览。也可以只用中文对话检查题目要求和布局风险。
+从题目约束到布局预览，从引脚比对到工程只读检查
 
-![合成练习板布局](demo.svg)
+[![版本](https://img.shields.io/badge/v0.3.0-preview-14695d)](https://github.com/daxiang18/jlcbuju.skill/releases/tag/v0.3.0)
+[![许可证](https://img.shields.io/badge/license-MIT-334155)](LICENSE)
+[![看板](https://img.shields.io/badge/GitHub-Projects-2563eb)](https://github.com/users/daxiang18/projects/1)
 
-[下载预览版](https://github.com/daxiang18/jlcbuju.skill/releases/tag/v0.2.0) · [技能说明](jlcbuju/SKILL.md) · [示例输入](jlcbuju/examples/demo.json)
+[下载 ZIP](https://github.com/daxiang18/jlcbuju.skill/releases/download/v0.3.0/jlcbuju.zip)　·　[下载 .skill](https://github.com/daxiang18/jlcbuju.skill/releases/download/v0.3.0/jlcbuju.skill)　·　[豆包文本版](https://github.com/daxiang18/jlcbuju.skill/releases/download/v0.3.0/jlcbuju-chat.txt)　·　[接入指南](jlcbuju/CONNECT.md)　·　[反馈问题](https://github.com/daxiang18/jlcbuju.skill/issues)
+
+<img src="demo.svg" width="540" alt="四器件练习板，红色为禁区，彩色为单层网格路径">
+
+*合成练习板 · 4 个器件 · 4 个网络 · 1 个禁区*
+
+</div>
+
+## 先选一个任务
+
+| 目标 | 输入 | 结果 |
+| --- | --- | --- |
+| [连接已打开的工程](jlcbuju/CONNECT.md) | 网页版 CDP 或桌面版 Gateway | 文档类型、器件数、线段数、过孔数 |
+| [练习布局](jlcbuju/examples/demo.json) | 板框、引脚、网络、固定位置和禁区 | 坐标表、SVG 预览、未通引脚 |
+| [定位错网](jlcbuju/examples/fault.json) | 参考表和实际焊盘表 | 缺脚、多脚和错网清单 |
+| [对话审板](jlcbuju/SKILL.md) | 题面要求、脱敏截图、检查结果 | 约束表、修复顺序和待验证项 |
+
+> **v0.3.0 接入范围**　网页端通过独立浏览器读取，桌面端需另装扩展和本地桥。两条路径均只读。不会修改工程或自动提交。已通过模拟协议测试，真实客户端兼容性仍待验证。
+
+### 快速连接
+
+安装 Node.js 22.4+，先按[接入指南](jlcbuju/CONNECT.md)启动对应端，在解压后的 jlcbuju 目录任选一条执行。
+
+~~~sh
+node scripts/connect.mjs web
+node scripts/connect.mjs desktop
+~~~
+
 
 ## 选择使用方式
 
@@ -48,7 +80,32 @@ python jlcbuju/scripts/compare.py jlcbuju/examples/reference.json jlcbuju/exampl
 
 ## 验证边界
 
-自动计算从结构化 JSON 开始。题面识别、原理图绘制、真实封装、铜皮、丝印、保存与复开检查需要使用相应工具完成。脚本不读写 EDA 工程，不连接网络。整数毫米网格仅适用于教学，不能验证真实电气间距或可制造性。示例为合成数据，无官方试题、评分承诺或官方授权关系。请遵守考试规则。
+自动计算从结构化 JSON 开始。题面识别、原理图绘制、真实封装、铜皮、丝印、保存与复开检查需要使用相应工具完成。离线计算脚本不连接网络。接入脚本仅与本机浏览器或本机桥通信，读取当前文档摘要。整数毫米网格仅适用于教学，不能验证真实电气间距或可制造性。示例为合成数据，无官方试题、评分承诺或官方授权关系。请遵守考试规则。
 
 MIT 许可证。欢迎携带可公开的最小 JSON 样例及预期结果反馈问题。
 
+## 复现测试
+
+在仓库根目录运行。ws 只供测试模拟 WebSocket 服务使用，接入脚本本身无第三方 Node 依赖。
+
+~~~sh
+python -m unittest -v
+npm install --no-save --ignore-scripts ws@8
+node --test test_connect.mjs
+~~~
+
+测试覆盖固定件冲突、禁区阻断、网络与距离检查、双端模拟响应、多窗口拒绝及文档切换。另已使用本机 easyeda-api 桥与模拟扩展联调，实际 PCB 工程验收仍在[看板](https://github.com/users/daxiang18/projects/1)中跟踪。
+
+
+## 联系作者
+
+欢迎交流 PCB 布局练习、嘉立创 EDA 版本兼容和 Skill 使用经验。公开反馈请先移除工程标识、账号和真实试题。
+
+| 微信 · 乐呵洋仔 | QQ · daxiang |
+| :---: | :---: |
+| <img src="assets/wechat.png" width="220" alt="微信二维码"> | <img src="assets/qq.png" width="220" alt="QQ 二维码"> |
+| 使用微信扫一扫 | QQ 2066927727 |
+
+[作者主页](https://github.com/daxiang18) · [开发计划](https://github.com/users/daxiang18/projects/1) · [提交问题](https://github.com/daxiang18/jlcbuju.skill/issues/new)
+
+MIT 授权适用于项目代码和说明。个人二维码仅用于联系作者。
