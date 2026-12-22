@@ -32,7 +32,7 @@ def place(board, rules):
             box = l,t,u,v = a+dx,b+dy,c+dx,d+dy
             if min(l,t,w-u,h-v)<margin and part["ref"] not in rules.get("edgeExceptions",[]):
                 continue
-            if any(max(m-u,n-v,l-o,t-q)<gap for m,n,o,q in locked+rules.get("noPlace",[])):
+            if any(max(m-u,n-v,l-o,t-q)<gap for m,n,o,q in locked+board.get("noPlace",[])+rules.get("noPlace",[])):
                 continue
             locked.append(box)
             if dx or dy:

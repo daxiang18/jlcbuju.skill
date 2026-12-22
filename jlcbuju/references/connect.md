@@ -15,10 +15,12 @@ $edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
 3. 在终端运行以下命令。
 
 ~~~powershell
-node scripts/connect.mjs web
+node scripts/connect.mjs web              # 看文档类型和器件/线段/过孔总数
+node scripts/connect.mjs web drc          # 导出完整 DRC 明细（类型、对象、层、坐标）
+node scripts/connect.mjs web netlist      # 导出 PCB 逐脚网表 JSON，可直接给 compare.py 用
 ~~~
 
-默认连接本机 9333 端口，换端口时在命令末尾加空格和端口号。0.3.0 用的 3457 与 easyeda-api 自带的网页代理默认端口相同，同时开着会互相占用，0.4.0 起改为 9333。通过本机 CDP 获取页面，校验站点和调试地址后，调用页面已有的 _EXTAPI_ROOT_。该接口随网页版本变化，网页未提供时请换桌面路径。不要把调试端口转发到局域网或公网。使用完退出独立浏览器，公用电脑另需退出账号。参阅 [Chrome 独立调试配置说明](https://developer.chrome.com/blog/remote-debugging-port)。
+默认连接本机 9333 端口，换端口时在命令末尾加空格和端口号（比如 `node scripts/connect.mjs web drc 9333`）。0.3.0 用的 3457 与 easyeda-api 自带的网页代理默认端口相同，同时开着会互相占用，0.4.0 起改为 9333。通过本机 CDP 获取页面，校验站点和调试地址后，调用页面已有的 _EXTAPI_ROOT_。该接口随网页版本变化，网页未提供时请换桌面路径。不要把调试端口转发到局域网或公网。使用完退出独立浏览器，公用电脑另需退出账号。参阅 [Chrome 独立调试配置说明](https://developer.chrome.com/blog/remote-debugging-port)。
 
 ## 桌面版 · Run API Gateway
 
@@ -33,10 +35,12 @@ node scripts/bridge-server.mjs
 3. 在扩展的 API 网关菜单启用连接，确认桥报告已连接。第二个终端切回 jlcbuju 目录运行。
 
 ~~~powershell
-node scripts/connect.mjs desktop
+node scripts/connect.mjs desktop          # 看文档类型和器件/线段/过孔总数
+node scripts/connect.mjs desktop drc      # 导出完整 DRC 明细
+node scripts/connect.mjs desktop netlist  # 导出 PCB 逐脚网表 JSON
 ~~~
 
-默认访问本机 49620 端口。若桥启动日志显示其他端口，在命令末尾加空格和实际端口。协议需要 /health 返回 easyeda-bridge，/eda-windows 返回唯一连接，/execute 支持 windowId 和 code。桥本身能够执行代码，请仅使用可信版本，仅监听本机，不要在运行时访问不可信网页。结束后停用扩展连接，在桥终端按 Ctrl+C。
+默认访问本机 49620 端口。若桥启动日志显示其他端口，在命令末尾加空格和实际端口（比如 `node scripts/connect.mjs desktop drc 49620`）。协议需要 /health 返回 easyeda-bridge，/eda-windows 返回唯一连接，/execute 支持 windowId 和 code。桥本身能够执行代码，请仅使用可信版本，仅监听本机，不要在运行时访问不可信网页。结束后停用扩展连接，在桥终端按 Ctrl+C。
 
 ## 如何判断是否成功
 
@@ -50,7 +54,7 @@ node scripts/connect.mjs desktop
 
 | 提示 | 检查 |
 | --- | --- |
-| fetch failed | 核对浏览器或桥是否启动、端口是否一致 |
+| fetch failed | 核对浏览器或桥是否启动、端口是否一致；若开了系统代理（如 Clash），确保对 `127.0.0.1` 绕过代理或清空 `HTTP_PROXY` |
 | /json/list HTTP 404 | 端口上跑的不是浏览器调试口，多半是别的代理占了端口，换一个端口 |
 | /execute HTTP 500 加一段说明 | 桥把编辑器里的报错原样带回来了，按说明处理 |
 | exactly one | 关闭多余编辑页或窗口，确保扩展已连接 |

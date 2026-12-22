@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {WebSocketServer} from 'ws'
-import {inspect,web,desktop} from '../jlcbuju/scripts/connect.mjs'
+import {inspect,inspectDrc,inspectNetlist,web,desktop} from '../jlcbuju/scripts/connect.mjs'
 
 const doc = {uuid:'fixture',documentType:3}
 const list = n => ({getAll:async()=>Array(n).fill({})})
@@ -93,4 +93,25 @@ test('CLI reply with notice lines',()=>{
   assert.deepEqual(parseCli('notice\n{"ok":true,"value":3}\nwarning: png\n'),{ok:true,value:3})
   assert.deepEqual(parseCli('{\n "ok": false\n}'),{ok:false})
   assert.throws(()=>parseCli('not json'),/Unreadable/)
+})
+
+test('read-only DRC detail and netlist export', async()=>{
+  const mock = {
+    dmt_SelectControl:{getCurrentDocumentInfo:async()=>doc},
+    pcb_Drc:{check:async()=>[{name:'Connection Error',list:[{name:'GND',list:[{
+      ruleName:'Common',layer:'Top Layer',
+      obj1:{typeName:'SMD Pad',suffix:'(GND): U1_17'},
+      explanation:{param:{type:'ConnectError'},errData:{position:{x:10,y:20}}}
+    }]}]}]},
+    pcb_PrimitiveComponent:{
+      getAll:async()=>[{designator:'U1',primitiveId:'c1'}],
+      getAllPinsByPrimitiveId:async()=>[{padNumber:'1',net:'GND'},{padNumber:'2',net:''}]
+    }
+  }
+  const drc = await inspectDrc(mock)
+  assert.equal(drc.total,1)
+  assert.deepEqual(drc.groups,[['Connection Error',1]])
+  assert.equal(drc.items[0].obj1,'SMD Pad(GND): U1_17')
+  const net = await inspectNetlist(mock)
+  assert.deepEqual(net,{'U1.1':'GND','U1.2':null})
 })

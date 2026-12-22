@@ -24,6 +24,70 @@ export async function inspect(eda) {
   return result
 }
 
+export async function inspectDrc(eda) {
+  if (!eda?.dmt_SelectControl || !eda?.pcb_Drc) throw Error('EDA API unavailable')
+  const current = () => eda.dmt_SelectControl.getCurrentDocumentInfo()
+  const doc = await current()
+  if (!doc?.uuid || doc.documentType !== 3) throw Error('Open a PCB document first')
+  const raw = await eda.pcb_Drc.check(true, false, true)
+  if (!Array.isArray(raw)) throw Error('Unknown DRC response')
+  const items = []
+  const groups = []
+  for (const top of raw) {
+    let n = 0
+    for (const grp of top?.list || []) {
+      const list = Array.isArray(grp?.list) ? grp.list : []
+      for (const it of list) {
+        n++
+        const ed = it?.explanation?.errData || {}
+        items.push({
+          type: top?.name || '',
+          group: grp?.name || '',
+          rule: it?.ruleName || '',
+          layer: it?.layer || '',
+          obj1: (it?.obj1?.typeName || '') + (it?.obj1?.suffix || ''),
+          obj2: it?.obj2 ? (it.obj2.typeName || '') + (it.obj2.suffix || '') : '',
+          pos: ed.position || null,
+          param: it?.explanation?.param || null
+        })
+      }
+    }
+    groups.push([top?.name || '', n])
+  }
+  if ((await current())?.uuid !== doc.uuid) throw Error('Document changed')
+  return { documentType: 3, total: items.length, groups, items }
+}
+
+export async function inspectNetlist(eda) {
+  if (!eda?.dmt_SelectControl || !eda?.pcb_PrimitiveComponent) throw Error('EDA API unavailable')
+  const current = () => eda.dmt_SelectControl.getCurrentDocumentInfo()
+  const doc = await current()
+  if (!doc?.uuid || doc.documentType !== 3) throw Error('Open a PCB document first')
+  const comps = await eda.pcb_PrimitiveComponent.getAll()
+  if (!Array.isArray(comps)) throw Error('Invalid components')
+  const pairs = []
+  for (const c of comps) {
+    const ref = c.designator || (c.getState_Designator && c.getState_Designator())
+    const cid = c.primitiveId || (c.getState_PrimitiveId && c.getState_PrimitiveId())
+    if (!ref || !cid) continue
+    const pins = await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(cid)
+    if (!Array.isArray(pins)) continue
+    for (const p of pins) {
+      const num = p.padNumber ?? (p.getState_PadNumber && p.getState_PadNumber())
+      const net = p.net ?? (p.getState_Net && p.getState_Net())
+      if (num === undefined || num === null || num === '') continue
+      pairs.push([ref + '.' + String(num), net ? String(net) : null])
+    }
+  }
+  if ((await current())?.uuid !== doc.uuid) throw Error('Document changed')
+  pairs.sort((a, b) => a[0].localeCompare(b[0]))
+  const map = {}
+  for (const [k, v] of pairs) {
+    if (!(k in map) || (map[k] === null && v !== null)) map[k] = v
+  }
+  return map
+}
+
 async function request(base, path, body) {
   const options = { redirect: 'error', signal: AbortSignal.timeout(330000) }
   if (body) Object.assign(options, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) })
@@ -89,13 +153,25 @@ export async function web(base,source=inspect.toString()) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [mode,port = String(mode === 'web' ? WEB_PORT : DESKTOP_PORT)] = process.argv.slice(2)
+  const args = process.argv.slice(2)
+  const mode = args[0]
+  const actions = { info: inspect, drc: inspectDrc, netlist: inspectNetlist }
+  let action = 'info', portArg = args[1]
+  if (args[1] && Object.hasOwn(actions, args[1])) {
+    action = args[1]
+    portArg = args[2]
+  }
+  const port = portArg ?? String(mode === 'web' ? WEB_PORT : DESKTOP_PORT)
   try {
     if (!['web','desktop'].includes(mode) || !/^\d{1,5}$/.test(port) || +port < 1 || +port > 65535)
-      throw Error('Usage: node connect.mjs web|desktop [port]')
-    const value = await (mode === 'web' ? web : desktop)('http://127.0.0.1:' + port)
-    if (!Number.isInteger(value?.documentType)) throw Error('Unexpected EDA response')
-    console.log(JSON.stringify(value,['documentType','components','lines','vias'],2))
+      throw Error('Usage: node connect.mjs web|desktop [info|drc|netlist] [port]')
+    const value = await (mode === 'web' ? web : desktop)('http://127.0.0.1:' + port, actions[action].toString())
+    if (action === 'info') {
+      if (!Number.isInteger(value?.documentType)) throw Error('Unexpected EDA response')
+      console.log(JSON.stringify(value,['documentType','components','lines','vias'],2))
+    } else {
+      console.log(JSON.stringify(value,null,2))
+    }
   } catch (err) {
     console.error(err.message)
     process.exitCode = 1

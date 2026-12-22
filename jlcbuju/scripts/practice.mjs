@@ -44,7 +44,7 @@ export async function operation(eda,job){
     check(await eda.pcb_Document.save()===true,'Checkpoint failed')
     return {checkpoint:true,accepted:false,counts:await count()}
   }
-  const parts=[],regions=[],all=await eda.pcb_PrimitiveComponent.getAll()
+  const parts=[],regions=[],noPlace=[],all=await eda.pcb_PrimitiveComponent.getAll()
   const bounds=async item=>{
     const b=await eda.pcb_Primitive.getPrimitivesBBox([item.primitiveId])
     check(b && [b.minX,b.minY,b.maxX,b.maxY].every(Number.isFinite),'No outline for '+(item.designator||item.primitiveId))
@@ -64,11 +64,12 @@ export async function operation(eda,job){
   parts.sort((a,b)=>a.ref.localeCompare(b.ref))
   for(const r of await eda.pcb_PrimitiveRegion.getAll()){
     if(r.ruleType?.includes(5))regions.push([r.layer,...await bounds(r)])
+    if(r.ruleType?.includes(2))noPlace.push(await bounds(r))
   }
   const counts=await count()
-  const snapshot=JSON.stringify([parts,regions,counts])
+  const snapshot=JSON.stringify([parts,regions,noPlace,counts])
   await guard()
-  if(action==='capture')return {identity:id,snapshot,parts,regions,counts}
+  if(action==='capture')return {identity:id,snapshot,parts,regions,noPlace,counts}
   check(plan?.identity===id && plan.snapshot===snapshot && !counts.some(Boolean),'Stale plan or existing copper')
   check(job.apply===true && (!plan.failed.length || action==='trial'),'Incomplete or unapproved plan')
   if(action==='place'){

@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-VERSION = "0.4.1"
+VERSION = "0.4.2"
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = ROOT / "scripts"
 EXAMPLES = ROOT / "examples"
