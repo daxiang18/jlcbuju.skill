@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {WebSocketServer} from 'ws'
-import {inspect,inspectDrc,inspectNetlist,web,desktop} from '../jlcbuju/scripts/connect.mjs'
+import {inspect,inspectDrc,inspectNetlist,inspectDump,web,desktop} from '../jlcbuju/scripts/connect.mjs'
 
 const doc = {uuid:'fixture',documentType:3}
 const list = n => ({getAll:async()=>Array(n).fill({})})
@@ -114,4 +114,16 @@ test('read-only DRC detail and netlist export', async()=>{
   assert.equal(drc.items[0].obj1,'SMD Pad(GND): U1_17')
   const net = await inspectNetlist(mock)
   assert.deepEqual(net,{'U1.1':'GND','U1.2':null})
+  const dump = await inspectDump({
+    ...mock,
+    dmt_Project:{getCurrentProjectInfo:async()=>({friendlyName:'Demo'})},
+    pcb_PrimitiveLine:{getAll:async()=>[{net:'GND',layer:1,startX:0,startY:0,endX:100,endY:0,lineWidth:10}]},
+    pcb_PrimitiveVia:{getAll:async()=>[{net:'GND',x:100,y:0,diameter:24,holeDiameter:12}]},
+    pcb_PrimitivePour:{getAll:async()=>[{net:'GND',layer:1}]},
+    sys_FileManager:{getDocumentSource:async()=>'{"type":"TEARDROP"}||{}|\n'}
+  })
+  assert.equal(dump.project,'Demo')
+  assert.equal(dump.pads.length,2)
+  assert.equal(dump.teardrops,1)
+  assert.equal(dump.drc.total,1)
 })

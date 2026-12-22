@@ -17,9 +17,9 @@ SKILL = ROOT / "jlcbuju"
 FILES = """
 SKILL.md CHAT.txt jlcbuju.py requirements.txt
 references/checklist.md references/connect.md references/input-format.md references/practice.md
-scripts/compare.py scripts/connect.mjs scripts/layout.py scripts/plan.py
+scripts/audit.py scripts/compare.py scripts/connect.mjs scripts/layout.py scripts/plan.py
 scripts/practice.mjs scripts/setup.py scripts/teardrop.ps1
-examples/README.md examples/demo.json examples/reference.json examples/fault.json
+examples/README.md examples/audit-demo.json examples/demo.json examples/reference.json examples/fault.json
 examples/case-locked.json examples/case-blocked.json examples/case-typec-ldo.json
 examples/board-mil.json examples/rules.json
 """.split()

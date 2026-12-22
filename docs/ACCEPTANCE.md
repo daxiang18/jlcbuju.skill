@@ -2,7 +2,7 @@
 
 记录每项能力验证到了什么程度、怎么复现。原则：模拟测试不算实测，一次跑通不算通过验收，没验证的如实写未验证。
 
-对应版本 0.4.2，记录日期 2026-12-22。
+对应版本 0.5.0，记录日期 2026-12-22。
 
 ## 离线能力
 
@@ -14,7 +14,7 @@
 | 输入校验：未知引脚、重复引脚、距离上限 | tests/test_plan.py | 通过 |
 | 逐脚比对：缺脚、多脚、错网、重复键 | tests/test_plan.py，案例二 | 通过 |
 | mil 规划器：避让、顶层走线、禁区阻断、回流过孔 | tests/test_plan.py，实验案例 | 通过 |
-| 统一入口自检 | python jlcbuju.py demo | 7 个案例通过 |
+| 统一入口自检 | python jlcbuju.py demo | 8 个案例通过（含审板与双层 45° 布线） |
 | 发布包：清单、链接、版本号、敏感内容、解压后自检 | python tools/build.py | 通过 |
 
 环境：Windows 11，Python 3.14，Node.js 22.22，numpy 2.3，scikit-image 0.26。持续集成在 Ubuntu、Python 3.12、Node.js 22 上跑同一套测试，结果见仓库的 Actions 页面。

@@ -139,10 +139,17 @@ class TestLivePlanner(unittest.TestCase):
     def test_copper(self):
         from jlcbuju.scripts.layout import route
         self.assertEqual(route(self.board,self.rules)["lines"],[["SIG",1,50,50,250,50,8]])
+        # Top-only keepout: 2-layer router automatically jumps to bottom layer with 2 vias
         self.rules["keepouts"]=[[1,140,0,160,120]]
         r=route(self.board,self.rules)
-        self.assertTrue(r["failed"])
-        self.assertEqual(r["vias"],[])
+        self.assertEqual(r["failed"],[])
+        self.assertEqual(len(r["vias"]),2)
+        self.assertTrue(any(line[1]==2 for line in r["lines"]))
+        # Respect topOnly constraint
+        r_top=route(self.board,{**self.rules,"topOnly":["SIG"]})
+        self.assertTrue(r_top["failed"])
+        self.assertEqual(r_top["vias"],[])
+        # Both-layer keepout blocks routing completely
         self.rules["keepouts"][0][0]=12
         self.assertTrue(route(self.board,self.rules)["failed"])
 
@@ -179,6 +186,20 @@ class TestSetupHelpers(unittest.TestCase):
         bad = subprocess.run([sys.executable, script, "route"], capture_output=True)
         self.assertEqual(bad.returncode, 1)
         self.assertIn(b"usage", bad.stderr)
+
+
+    def test_audit_engine(self):
+        from jlcbuju.scripts.audit import audit_board, format_markdown
+        rep = audit_board(load("audit-demo"))
+        self.assertTrue(rep["issues"]["duplicate_vias"])
+        self.assertTrue(rep["issues"]["out_of_board_vias"])
+        self.assertTrue(rep["issues"]["bad_angles"])
+        self.assertTrue(rep["issues"]["dangling_tracks"])
+        self.assertTrue(rep["issues"]["wide_track_on_pad"])
+        self.assertTrue(rep["issues"]["drc_summary"])
+        md = format_markdown(rep)
+        self.assertIn("PCB 自动审板报告", md)
+        self.assertIn("过孔重合", md)
 
 
 if __name__ == "__main__":

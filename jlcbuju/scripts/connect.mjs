@@ -88,6 +88,107 @@ export async function inspectNetlist(eda) {
   return map
 }
 
+export async function inspectDump(eda) {
+  if (!eda?.dmt_SelectControl || !eda?.pcb_PrimitiveComponent) throw Error('EDA API unavailable')
+  const current = () => eda.dmt_SelectControl.getCurrentDocumentInfo()
+  const doc = await current()
+  if (!doc?.uuid || doc.documentType !== 3) throw Error('Open a PCB document first')
+  const proj = eda.dmt_Project?.getCurrentProjectInfo ? await eda.dmt_Project.getCurrentProjectInfo() : null
+  const comps = await eda.pcb_PrimitiveComponent.getAll()
+  const lines = await eda.pcb_PrimitiveLine.getAll()
+  const vias = await eda.pcb_PrimitiveVia.getAll()
+  const pours = eda.pcb_PrimitivePour ? await eda.pcb_PrimitivePour.getAll() : []
+  const padList = []
+  for (const c of comps || []) {
+    const ref = c.designator || (c.getState_Designator && c.getState_Designator()) || ''
+    const cid = c.primitiveId || (c.getState_PrimitiveId && c.getState_PrimitiveId())
+    if (!cid) continue
+    const pins = await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(cid)
+    for (const p of pins || []) {
+      padList.push({
+        ref,
+        num: String(p.padNumber ?? (p.getState_PadNumber && p.getState_PadNumber()) ?? ''),
+        net: p.net ?? (p.getState_Net && p.getState_Net()) ?? '',
+        x: p.x ?? (p.getState_X && p.getState_X()) ?? 0,
+        y: p.y ?? (p.getState_Y && p.getState_Y()) ?? 0,
+        layer: p.layer ?? (p.getState_Layer && p.getState_Layer()) ?? 1,
+        shape: p.pad ?? (p.getState_Pad && p.getState_Pad()) ?? ['RECT', 20, 20],
+        hole: p.hole ?? (p.getState_Hole && p.getState_Hole()) ?? null,
+        rot: p.rotation ?? (p.getState_Rotation && p.getState_Rotation()) ?? 0
+      })
+    }
+  }
+  let teardrops = null
+  try {
+    if (eda.sys_FileManager?.getDocumentSource) {
+      const src = await eda.sys_FileManager.getDocumentSource()
+      teardrops = (src.match(/"type":"TEARDROP"/g) || []).length
+    }
+  } catch {}
+  let drc = { total: 0, groups: [], items: [] }
+  try {
+    if (eda.pcb_Drc?.check) {
+      const raw = await eda.pcb_Drc.check(true, false, true)
+      if (Array.isArray(raw)) {
+        for (const top of raw) {
+          let n = 0
+          for (const grp of top?.list || []) {
+            for (const it of Array.isArray(grp?.list) ? grp.list : []) {
+              n++
+              drc.items.push({
+                type: top?.name || '',
+                group: grp?.name || '',
+                rule: it?.ruleName || '',
+                layer: it?.layer || '',
+                obj1: (it?.obj1?.typeName || '') + (it?.obj1?.suffix || ''),
+                obj2: it?.obj2 ? (it.obj2.typeName || '') + (it.obj2.suffix || '') : ''
+              })
+            }
+          }
+          drc.groups.push([top?.name || '', n])
+        }
+        drc.total = drc.items.length
+      }
+    }
+  } catch {}
+  if ((await current())?.uuid !== doc.uuid) throw Error('Document changed')
+  return {
+    documentType: 3,
+    project: proj?.friendlyName || proj?.name || '',
+    comps: (comps || []).map(c => ({
+      des: c.designator || (c.getState_Designator && c.getState_Designator()) || '',
+      x: c.x ?? (c.getState_X && c.getState_X()) ?? 0,
+      y: c.y ?? (c.getState_Y && c.getState_Y()) ?? 0,
+      rot: c.rotation ?? (c.getState_Rotation && c.getState_Rotation()) ?? 0,
+      layer: c.layer ?? (c.getState_Layer && c.getState_Layer()) ?? 1,
+      lock: !!(c.primitiveLock ?? (c.getState_PrimitiveLock && c.getState_PrimitiveLock()))
+    })),
+    pads: padList,
+    lines: (lines || []).map(l => ({
+      net: l.net ?? (l.getState_Net && l.getState_Net()) ?? '',
+      layer: l.layer ?? (l.getState_Layer && l.getState_Layer()) ?? 1,
+      x1: l.startX ?? (l.getState_StartX && l.getState_StartX()) ?? 0,
+      y1: l.startY ?? (l.getState_StartY && l.getState_StartY()) ?? 0,
+      x2: l.endX ?? (l.getState_EndX && l.getState_EndX()) ?? 0,
+      y2: l.endY ?? (l.getState_EndY && l.getState_EndY()) ?? 0,
+      w: l.lineWidth ?? (l.getState_LineWidth && l.getState_LineWidth()) ?? 10
+    })),
+    vias: (vias || []).map(v => ({
+      net: v.net ?? (v.getState_Net && v.getState_Net()) ?? '',
+      x: v.x ?? (v.getState_X && v.getState_X()) ?? 0,
+      y: v.y ?? (v.getState_Y && v.getState_Y()) ?? 0,
+      od: v.diameter ?? (v.getState_Diameter && v.getState_Diameter()) ?? 24,
+      id_: v.holeDiameter ?? (v.getState_HoleDiameter && v.getState_HoleDiameter()) ?? 12
+    })),
+    pours: (pours || []).map(p => ({
+      net: p.net ?? (p.getState_Net && p.getState_Net()) ?? '',
+      layer: p.layer ?? (p.getState_Layer && p.getState_Layer()) ?? 1
+    })),
+    teardrops,
+    drc
+  }
+}
+
 async function request(base, path, body) {
   const options = { redirect: 'error', signal: AbortSignal.timeout(330000) }
   if (body) Object.assign(options, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) })
@@ -155,7 +256,7 @@ export async function web(base,source=inspect.toString()) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2)
   const mode = args[0]
-  const actions = { info: inspect, drc: inspectDrc, netlist: inspectNetlist }
+  const actions = { info: inspect, drc: inspectDrc, netlist: inspectNetlist, dump: inspectDump }
   let action = 'info', portArg = args[1]
   if (args[1] && Object.hasOwn(actions, args[1])) {
     action = args[1]
@@ -164,7 +265,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const port = portArg ?? String(mode === 'web' ? WEB_PORT : DESKTOP_PORT)
   try {
     if (!['web','desktop'].includes(mode) || !/^\d{1,5}$/.test(port) || +port < 1 || +port > 65535)
-      throw Error('Usage: node connect.mjs web|desktop [info|drc|netlist] [port]')
+      throw Error('Usage: node connect.mjs web|desktop [info|drc|netlist|dump] [port]')
     const value = await (mode === 'web' ? web : desktop)('http://127.0.0.1:' + port, actions[action].toString())
     if (action === 'info') {
       if (!Number.isInteger(value?.documentType)) throw Error('Unexpected EDA response')

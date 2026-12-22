@@ -11,12 +11,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-VERSION = "0.4.2"
+VERSION = "0.5.0"
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = ROOT / "scripts"
 EXAMPLES = ROOT / "examples"
 NODE_COMMANDS = ("connect", "practice")
-PYTHON_COMMANDS = ("plan", "compare", "layout", "setup")
+PYTHON_COMMANDS = ("audit", "plan", "compare", "layout", "setup")
 
 
 def has_router_deps():
@@ -99,14 +99,24 @@ def case_router(out):
     return "%d 段走线、%d 个回流过孔、2 块铺铜，无失败连接" % (len(plan["lines"]), len(plan["vias"]))
 
 
+def case_audit(out):
+    out.mkdir(parents=True)
+    code, _, err = run("audit.py", EXAMPLES / "audit-demo.json", "--out", out / "audit.md", "--json", out / "audit.json")
+    expect(code == 2, err or "audit demo should report issues")
+    rep = json.loads((out / "audit.json").read_text(encoding="utf8"))
+    expect(rep["total_issues"] >= 6, "expected audit findings")
+    return "检出 %d 项问题（含重孔/板外孔/直角/断头/超宽线/DRC）" % rep["total_issues"]
+
+
 CASES = [
-    ("layout", "示例板 · 只做布局", case_demo_layout),
-    ("routing", "示例板 · 网格布线", case_demo_routing),
-    ("locked", "案例一 · 锁定接口与期望位置冲突", case_locked),
-    ("compare", "案例二 · 采样错网与接口错脚", case_compare),
-    ("blocked", "案例三 · 禁区阻断走线", case_blocked),
-    ("typec-ldo", "案例四 · Type-C 稳压小板", case_typec),
-    ("router-mil", "实验 · mil 快照布线与回流过孔", case_router),
+    ("audit", "一键审板 · 10 项几何与 DRC 检查", case_audit),
+    ("compare", "逐脚比对 · 采样错网与接口错脚", case_compare),
+    ("router-mil", "双层 45° 布线 · 真实 mil 规划与回流过孔", case_router),
+    ("typec-ldo", "布局草案 · Type-C 稳压小板", case_typec),
+    ("locked", "布局草案 · 锁定接口与冲突让位", case_locked),
+    ("blocked", "布局草案 · 禁区阻断如实报告", case_blocked),
+    ("layout", "布局草案 · 基础示例板", case_demo_layout),
+    ("routing", "布局草案 · 网格连通示例", case_demo_routing),
 ]
 
 

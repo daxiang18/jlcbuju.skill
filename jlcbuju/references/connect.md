@@ -16,6 +16,7 @@ $edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
 
 ~~~powershell
 node scripts/connect.mjs web              # 看文档类型和器件/线段/过孔总数
+node scripts/connect.mjs web dump > board.json       # 导出完整 PCB 数据，可直接交给 audit.py 审板
 node scripts/connect.mjs web drc          # 导出完整 DRC 明细（类型、对象、层、坐标）
 node scripts/connect.mjs web netlist      # 导出 PCB 逐脚网表 JSON，可直接给 compare.py 用
 ~~~
@@ -36,6 +37,7 @@ node scripts/bridge-server.mjs
 
 ~~~powershell
 node scripts/connect.mjs desktop          # 看文档类型和器件/线段/过孔总数
+node scripts/connect.mjs desktop dump > board.json   # 导出完整 PCB 数据给 audit.py 审板
 node scripts/connect.mjs desktop drc      # 导出完整 DRC 明细
 node scripts/connect.mjs desktop netlist  # 导出 PCB 逐脚网表 JSON
 ~~~
