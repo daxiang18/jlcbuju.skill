@@ -8,7 +8,7 @@
 
 ~~~powershell
 $edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
-& $edge --remote-debugging-address=127.0.0.1 --remote-debugging-port=3457 "--user-data-dir=$env:LOCALAPPDATA\jlcbuju-edge" https://pro.lceda.cn/
+& $edge --remote-debugging-address=127.0.0.1 --remote-debugging-port=9333 "--user-data-dir=$env:LOCALAPPDATA\jlcbuju-edge" https://pro.lceda.cn/
 ~~~
 
 2. 在新窗口自行登录，打开练习工程，选中 PCB。只保留一个嘉立创专业版标签页，关掉多余的首页。支持 pro.lceda.cn 和 pro.easyeda.com。Chrome 可将上面可执行文件换成 chrome.exe 的完整路径，保留独立配置目录。
@@ -18,7 +18,7 @@ $edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
 node scripts/connect.mjs web
 ~~~
 
-通过本机 CDP 获取页面，校验站点和调试地址后，调用页面已有的 _EXTAPI_ROOT_。该接口随网页版本变化，网页未提供时请换桌面路径。不要把调试端口转发到局域网或公网。使用完退出独立浏览器，公用电脑另需退出账号。参阅 [Chrome 独立调试配置说明](https://developer.chrome.com/blog/remote-debugging-port)。
+默认连接本机 9333 端口，换端口时在命令末尾加空格和端口号。0.3.0 用的 3457 与 easyeda-api 自带的网页代理默认端口相同，同时开着会互相占用，0.4.0 起改为 9333。通过本机 CDP 获取页面，校验站点和调试地址后，调用页面已有的 _EXTAPI_ROOT_。该接口随网页版本变化，网页未提供时请换桌面路径。不要把调试端口转发到局域网或公网。使用完退出独立浏览器，公用电脑另需退出账号。参阅 [Chrome 独立调试配置说明](https://developer.chrome.com/blog/remote-debugging-port)。
 
 ## 桌面版 · Run API Gateway
 
@@ -51,8 +51,10 @@ node scripts/connect.mjs desktop
 | 提示 | 检查 |
 | --- | --- |
 | fetch failed | 核对浏览器或桥是否启动、端口是否一致 |
+| /json/list HTTP 404 | 端口上跑的不是浏览器调试口，多半是别的代理占了端口，换一个端口 |
+| /execute HTTP 500 加一段说明 | 桥把编辑器里的报错原样带回来了，按说明处理 |
 | exactly one | 关闭多余编辑页或窗口，确保扩展已连接 |
 | API unavailable / Check editor | 等待文档加载，核实版本与当前标签 |
 | Document changed | 读取期间发生切换，重新选中目标后再运行 |
 
-双端协议使用本机模拟服务验证。尚未完成真实登录工程和桌面扩展的端到端验收。
+双端协议使用本机模拟服务验证。网页端尚未在真实登录的工程上验收，桌面端的实测情况见仓库的验收表。

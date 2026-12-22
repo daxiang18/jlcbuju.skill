@@ -1,0 +1,23 @@
+name: 功能建议
+description: 新能力、新案例、新客户端适配
+labels: [enhancement]
+body:
+  - type: textarea
+    id: scene
+    attributes:
+      label: 使用场景
+      description: 你在做什么，卡在哪一步
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 希望怎样
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: 可公开的样例
+      description: 合成的最小输入和期望输出，没有可以不填
+      render: text

@@ -1,3 +1,15 @@
 node_modules/
 preview/
 __pycache__/
+dist/
+*.epro2
+*.eprj3
+*.epcb2
+*.epru
+.env*
+.venv/
+results/
+board.json
+placed.json
+candidate.json
+placement.json

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安装说明
+    url: https://github.com/daxiang18/jlcbuju.skill/blob/main/docs/INSTALL.md
+    about: 各客户端的安装步骤和自检方法
+  - name: 验收表
+    url: https://github.com/daxiang18/jlcbuju.skill/blob/main/docs/ACCEPTANCE.md
+    about: 每项能力验证到了什么程度

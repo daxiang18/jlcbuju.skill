@@ -1,0 +1,7 @@
+{
+  "size":[1200,800],"edge":15,"gap":12,"grid":5,
+  "clearance":6,"trace":10,"hole":12,"via":24,
+  "fixed":[],"edgeExceptions":[],"noPlace":[],"keepouts":[],
+  "priority":[],"widths":{"VIN":20,"VOUT":20},"pourNets":["GND"],"stitch":60,
+  "pours":[["GND",1,20,780,1160,760,0],["GND",2,20,780,1160,760,0]]
+}
