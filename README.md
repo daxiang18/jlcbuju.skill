@@ -12,7 +12,7 @@
 
 [三步装好](#怎么装二选一)　·　[三种用法](#三种用法打开就能干活)　·　[常见问题](#常见问题)　·　[进群交流](#进群交流)
 
-<img src="assets/demo.svg" width="840" alt="嘉立创 EDA 专业版双层 45 度布线与一键审板效果示意">
+<img src="assets/pcb-workflow-v05.svg" width="840" alt="嘉立创 EDA 专业版双层 45 度布线与一键审板效果示意">
 
 </div>
 
