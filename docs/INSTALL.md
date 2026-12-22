@@ -73,5 +73,5 @@ python -m pip install -r requirements.txt
 
 ## 已知情况
 
-- 技能目录结构已和本机 WorkBuddy 现有技能对照过，格式一致；在 WorkBuddy、CodeBuddy、豆包应用内的实际加载还没有逐个实测，遇到问题请到 Issues 反馈客户端名称和版本。
+- 技能目录结构已和本机 WorkBuddy 现有技能对照过，格式一致；在 WorkBuddy、CodeBuddy、豆包应用内的实际加载还没有逐个实测，遇到问题请到 Issues 反馈客户端名称和版本，也可以到 QQ 群 426883554 交流（加群验证填 pcb）。
 - 实验写入和桌面泪滴脚本只支持 Windows。离线脚本和只读接入不限系统。

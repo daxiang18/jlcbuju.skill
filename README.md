@@ -6,12 +6,12 @@
 
 把题目要求变成约束表，算出布局和布线草案，逐脚找错网，按清单做交付前复核
 
-[![版本](https://img.shields.io/badge/v0.4.0-preview-14695d)](https://github.com/daxiang18/jlcbuju.skill/releases/tag/v0.4.0)
+[![版本](https://img.shields.io/badge/v0.4.1-preview-14695d)](https://github.com/daxiang18/jlcbuju.skill/releases/tag/v0.4.1)
 [![测试](https://github.com/daxiang18/jlcbuju.skill/actions/workflows/validate.yml/badge.svg)](https://github.com/daxiang18/jlcbuju.skill/actions/workflows/validate.yml)
 [![许可证](https://img.shields.io/badge/license-MIT-334155)](LICENSE)
 [![看板](https://img.shields.io/badge/GitHub-Projects-2563eb)](https://github.com/users/daxiang18/projects/1)
 
-[下载 ZIP](https://github.com/daxiang18/jlcbuju.skill/releases/download/v0.4.0/jlcbuju.zip)　·　[下载 .skill](https://github.com/daxiang18/jlcbuju.skill/releases/download/v0.4.0/jlcbuju.skill)　·　[豆包对话版](https://github.com/daxiang18/jlcbuju.skill/releases/download/v0.4.0/jlcbuju-chat.txt)　·　[安装说明](docs/INSTALL.md)　·　[反馈问题](https://github.com/daxiang18/jlcbuju.skill/issues)
+[下载 ZIP](https://github.com/daxiang18/jlcbuju.skill/releases/download/v0.4.1/jlcbuju.zip)　·　[下载 .skill](https://github.com/daxiang18/jlcbuju.skill/releases/download/v0.4.1/jlcbuju.skill)　·　[豆包对话版](https://github.com/daxiang18/jlcbuju.skill/releases/download/v0.4.1/jlcbuju-chat.txt)　·　[安装说明](docs/INSTALL.md)　·　[交流群](#联系作者与交流群)　·　[反馈问题](https://github.com/daxiang18/jlcbuju.skill/issues)
 
 <img src="assets/demo.svg" width="620" alt="Type-C 稳压小板的合成案例：9 个器件、6 个网络，红色为禁区，彩色为单层网格路径">
 
@@ -19,9 +19,25 @@
 
 </div>
 
-## 这是什么
+## 简介
 
-一个给 AI 助手用的技能包（Agent Skill），面向用嘉立创 EDA 专业版练习 PCB Layout 的同学和初学者。装进 WorkBuddy、Claude Code、Codex 这类能读技能的客户端后，助手会按固定的方法帮你做板；豆包这类纯聊天客户端可以用对话版。
+jlcbuju 是一个给 AI 助手用的技能包（Agent Skill）。装上之后，助手会按画板的正常顺序陪你练 PCB Layout：先把题目要求整理成能逐条核对的约束表，再定布局、估布线、查错网、复盘 DRC，最后按清单做交付前复核。
+
+适合用嘉立创 EDA 专业版备考 PCB 设计、做课程设计，或者刚开始学画板的同学。
+
+它主要解决三件事：
+
+- **要求太散**　题面、物料表、规则和结构说明分在好几处，固定坐标、禁布区这类硬约束很容易漏。技能要求先建约束表，缺的和矛盾的单独列出来。
+- **错在哪只脚**　错网、漏脚、接口脚接反，只看 DRC 报了多少条定位不到具体引脚。逐脚比对直接给出位号、脚号和两边的网络。
+- **AI 说得太满**　通用聊天助手常把没验证的事说成做完了。技能要求每个结论标明是算出来的、EDA 里实测的，还是待确认。
+
+三种用法，按你手头的客户端选：
+
+| 用法 | 需要什么 | 能做到哪一步 |
+| --- | --- | --- |
+| 纯对话 | 豆包等任意聊天客户端 | 约束表、布局思路、手工比对、DRC 复盘 |
+| 离线脚本 | 能执行命令的 AI 客户端，Python 3.10 及以上 | 自动算布局和布线草案、逐脚比对、一键自检 |
+| 连接嘉立创 EDA | 再加 Node.js 22.4 及以上 | 只读取数；实验功能可在练习副本上写入并复查 |
 
 它不替你考试，也不保证分数。所有示例都是自己编的合成数据，和任何考试主办方没有授权或合作关系。
 
@@ -129,17 +145,17 @@ ws 只给测试里的模拟服务用，脚本本身没有第三方 Node 依赖�
 
 进度在 [项目看板](https://github.com/users/daxiang18/projects/1) 跟踪。接下来主要是：真实工程的双端验收、信号换层布线、写回前的差异预览与回滚、各客户端的实机导入测试。
 
-## 联系作者
+## 联系作者与交流群
 
-欢迎交流 PCB 布局练习、嘉立创 EDA 版本兼容和技能使用经验。公开反馈前请先去掉工程标识、账号和真实试题。
+欢迎进群交流 PCB 布局练习、嘉立创 EDA 版本兼容和用 AI 做板的经验。公开反馈前请先去掉工程标识、账号和真实试题。
 
-| 微信 · 乐呵洋仔 | QQ · daxiang |
-| :---: | :---: |
-| <img src="assets/wechat.png" width="220" alt="微信二维码"> | <img src="assets/qq.png" width="220" alt="QQ 二维码"> |
-| 使用微信扫一扫 | QQ 2066927727 |
+| QQ 群 · pcb 设计 ai 开发交流 | 微信 · 乐呵洋仔 | QQ · daxiang |
+| :---: | :---: | :---: |
+| <img src="assets/qq-group.png" width="220" alt="QQ 群二维码"> | <img src="assets/wechat.png" width="220" alt="微信二维码"> | <img src="assets/qq.png" width="220" alt="QQ 二维码"> |
+| 群号 426883554，加群验证填 **pcb** | 使用微信扫一扫 | QQ 2066927727 |
 
 [作者主页](https://github.com/daxiang18) · [开发计划](https://github.com/users/daxiang18/projects/1) · [提交问题](https://github.com/daxiang18/jlcbuju.skill/issues/new/choose)
 
 ## 许可证
 
-代码和说明文档以 [MIT](LICENSE) 授权。个人二维码仅用于联系作者，不在授权范围内。
+代码和说明文档以 [MIT](LICENSE) 授权。二维码仅用于联系作者和加入交流群，不在授权范围内。
