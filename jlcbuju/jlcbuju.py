@@ -39,10 +39,9 @@ LIBS = (("shapely", "几何计算，必须"), ("numpy", "自动找路和几何�
 
 
 def doctor():
-    sys.path.insert(0, str(SCRIPTS))
     import edabridge
     print("jlcbuju", VERSION)
-    print("Python %s（需要 3.9 以上）" % sys.version.split()[0])
+    print("Python %s（需要 3.10 以上）" % sys.version.split()[0])
     missing = []
     for name, note in LIBS:
         ok = importlib.util.find_spec(name) is not None
@@ -66,7 +65,6 @@ def script(name, *args, env=None):
 
 def demo(out):
     """自带示例板走一遍离线流程：布局 → 拓扑体检 → 布线检查 → 审板 → 网表核对，再故意弄坏几处看能不能抓到。"""
-    sys.path.insert(0, str(SCRIPTS))
     import boardcfg
     import geom
     import place
@@ -135,9 +133,8 @@ def demo(out):
 
 
 def main():
-    for s in (sys.stdout, sys.stderr):
-        if hasattr(s, "reconfigure"):
-            s.reconfigure(errors="replace")
+    sys.path.insert(0, str(SCRIPTS))
+    import edabridge  # noqa: F401  导入时会处理好控制台编码
     args = sys.argv[1:]
     if not args or args[0] in ("-h", "--help", "help"):
         print(__doc__)

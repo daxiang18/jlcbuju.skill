@@ -28,7 +28,7 @@
 
 | 软件 | 什么时候需要 |
 | --- | --- |
-| Python 3.9 以上，加 shapely、numpy、pillow | 一直需要 |
+| Python 3.10 以上，加 shapely、numpy、pillow | 一直需要 |
 | pymupdf | 导出丝印图、比对原理图 PDF 时（可选） |
 | 嘉立创EDA专业版 V4.1.70 以上 | 用桌面客户端时 |
 | Node.js 22 以上 | 用网页版时 |

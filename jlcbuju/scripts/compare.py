@@ -45,6 +45,8 @@ def audit(expected, actual):
 
 
 def main():
+    from edabridge import fix_console
+    fix_console()
     if len(sys.argv) != 3:
         print(__doc__)
         return 1

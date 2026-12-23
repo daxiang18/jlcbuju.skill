@@ -25,10 +25,20 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-# Windows 控制台常是 GBK，个别符号打不出来时用 ? 代替，不要让脚本崩掉
-for _s in (sys.stdout, sys.stderr):
-    if hasattr(_s, "reconfigure"):
-        _s.reconfigure(errors="replace")
+
+def fix_console():
+    """中文 Windows 控制台多是 GBK，个别符号打不出来用 ? 代替；英文系统的编码根本没有中文，改用 UTF-8。"""
+    for s in (sys.stdout, sys.stderr):
+        if not hasattr(s, "reconfigure"):
+            continue
+        try:
+            "中".encode(s.encoding or "ascii")
+            s.reconfigure(errors="replace")
+        except (UnicodeEncodeError, LookupError):
+            s.reconfigure(encoding="utf-8", errors="replace")
+
+
+fix_console()
 
 PORTS = range(49620, 49630)
 DOC_TYPES = {"sch": 1, "pcb": 3}   # getCurrentDocumentInfo().documentType：1 = 原理图页，3 = PCB
