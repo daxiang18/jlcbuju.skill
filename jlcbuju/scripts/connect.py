@@ -150,6 +150,27 @@ def http(url, timeout=3):
         return None
 
 
+def running(pid):
+    """进程还在不在。"""
+    if os.name == "nt":
+        q = subprocess.run(["tasklist", "/FI", "PID eq %d" % pid, "/FO", "CSV", "/NH"], capture_output=True, text=True, errors="ignore").stdout
+        return '"%d"' % pid in q
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def debug_port_alive(port_file):
+    """独立浏览器是不是已经开着：端口文件在，而且端口有回应。"""
+    try:
+        port = int(port_file.read_text().split()[0])
+    except (OSError, ValueError, IndexError):
+        return False
+    return http("http://127.0.0.1:%d/json/version" % port) is not None
+
+
 def web(a):
     node = shutil.which("node")
     if not node:
@@ -159,7 +180,7 @@ def web(a):
     if not a.daily:
         profile = STATE / ("browser-" + a.browser)
         port_file = profile / "DevToolsActivePort"
-        if not (http(proxy + "/health") or {}).get("connected"):
+        if not debug_port_alive(port_file):
             exe = find_browser(a.browser)
             if not exe:
                 raise SystemExit("找不到浏览器 %s，换 --browser chrome 或 edge" % a.browser)
@@ -191,23 +212,36 @@ def web(a):
 
 def stop():
     pids = load_pids()
-    for name in ("adapter", "proxy", "browser"):
+    left = []
+    # 先请独立浏览器自己退出，登录状态才能存好；然后才停两个后台进程
+    if pids.get("browser") and running(pids["browser"]):
+        try:
+            edabridge._post("http://127.0.0.1:%d/close-browser" % PROXY_PORT, {}, 10)
+        except Exception:
+            pass                       # 没响应就走下面的强制结束
+    for name in ("browser", "adapter", "proxy"):
         pid = pids.pop(name, None)
         if not pid:
             continue
-        if os.name == "nt":
-            q = subprocess.run(["tasklist", "/FI", "PID eq %d" % pid, "/FO", "CSV", "/NH"], capture_output=True, text=True, errors="ignore").stdout.lower()
-            if ("node.exe" if name != "browser" else ".exe") in q and str(pid) in q:
-                subprocess.run(["taskkill", "/PID", str(pid)] + (["/T", "/F"] if name != "browser" else ["/T"]), capture_output=True)
-                print("已停止", name, pid)
-        else:
-            try:
+        for _ in range(16 if name == "browser" else 0):
+            if not running(pid):
+                break
+            time.sleep(0.5)
+        if running(pid):
+            if os.name == "nt":
+                subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True)
+            else:
                 os.kill(pid, 15)
-                print("已停止", name, pid)
-            except OSError:
-                pass
+            time.sleep(0.8)
+        if running(pid):
+            left.append("%s（进程 %d）" % (name, pid))
+            pids[name] = pid
+        else:
+            print("已停止", {"browser": "独立浏览器", "adapter": "网页通道", "proxy": "浏览器代理"}[name])
     if STATE.exists():
         (STATE / "pids.json").write_text(json.dumps(pids), encoding="utf-8")
+    if left:
+        raise SystemExit("没能停掉：%s，请在任务管理器里结束" % "、".join(left))
 
 
 def main():

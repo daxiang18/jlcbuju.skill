@@ -14,6 +14,7 @@
  *   GET  /health
  *   GET  /reconnect
  *   GET  /targets
+ *   POST /close-browser                       (only for the dedicated profile opened by connect.py)
  *   POST /eval?target=<id>&timeoutMs=<ms>      (body: JS expression; awaitPromise + returnByValue)
  *   POST /clickxy?target=<id>                  (body: {"x":..,"y":..,"button":"left|right","clickCount":1})
  *   POST /hoverxy?target=<id>                  (body: {"x":..,"y":..})
@@ -183,6 +184,12 @@ const server = http.createServer(async (req, res) => {
         ok: false,
         error: `Browser CDP (${ARGS.browser}) not connected; enable remote debugging and approve prompt in browser`,
       }));
+    }
+    if (u.pathname === '/close-browser' && req.method === 'POST') {
+      // 只关 connect.py 开的独立浏览器，绝不关日常浏览器
+      if (!ARGS.devtoolsFile) throw new Error('Only the dedicated browser can be closed');
+      await cdp('Browser.close', {}, null, 8000);
+      return res.end(JSON.stringify({ ok: true }));
     }
     if (u.pathname === '/targets') {
       return res.end(JSON.stringify(await editorPages()));

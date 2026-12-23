@@ -6,7 +6,7 @@
 
 布局、布线、铺铜、加泪滴、排丝印，一直做到官方 DRC 清零；<br>也能只看不改，告诉你画好的板子哪里有问题。
 
-[![版本](https://img.shields.io/badge/v1.0.0-14695d)](https://github.com/daxiang18/jlcbuju.skill/releases/tag/v1.0.0)
+[![版本](https://img.shields.io/badge/v1.0.1-14695d)](https://github.com/daxiang18/jlcbuju.skill/releases/tag/v1.0.1)
 [![测试](https://github.com/daxiang18/jlcbuju.skill/actions/workflows/validate.yml/badge.svg)](https://github.com/daxiang18/jlcbuju.skill/actions/workflows/validate.yml)
 [![许可证](https://img.shields.io/badge/license-MIT-334155)](LICENSE)
 
@@ -39,7 +39,7 @@
 
 ### 第一步：下载，放进 AI 助手
 
-下载 [jlcbuju.zip](https://github.com/daxiang18/jlcbuju.skill/releases/download/v1.0.0/jlcbuju.zip)，解压出 `jlcbuju` 文件夹，整个放进你用的助手的技能目录，然后重启助手：
+下载 [jlcbuju.zip](https://github.com/daxiang18/jlcbuju.skill/releases/download/v1.0.1/jlcbuju.zip)，解压出 `jlcbuju` 文件夹，整个放进你用的助手的技能目录，然后重启助手：
 
 | 你用的助手 | 放到这里（Windows） |
 | --- | --- |
@@ -47,7 +47,7 @@
 | Claude Code | `C:\Users\你的用户名\.claude\skills\` |
 | Codex | `C:\Users\你的用户名\.codex\skills\` |
 
-只用豆包、或者在手机上聊？下载 [jlcbuju-chat.txt](https://github.com/daxiang18/jlcbuju.skill/releases/download/v1.0.0/jlcbuju-chat.txt)，全文复制发给它就行。它能教你怎么做、帮你分析报错，但连不了嘉立创。
+只用豆包、或者在手机上聊？下载 [jlcbuju-chat.txt](https://github.com/daxiang18/jlcbuju.skill/releases/download/v1.0.1/jlcbuju-chat.txt)，全文复制发给它就行。它能教你怎么做、帮你分析报错，但连不了嘉立创。
 
 ### 第二步：检查环境
 

@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = ROOT / "scripts"
 DEMO = ROOT / "examples" / "demo-board"

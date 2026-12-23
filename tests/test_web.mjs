@@ -53,6 +53,7 @@ test('web channel', async t => {
   for (const headers of [{ Origin: 'https://evil.example' }, { 'Sec-Fetch-Site': 'cross-site' }, { Host: 'evil.example' }]) {
     assert.equal((await call(adapter, '/execute', { ...post, headers })).status, 403)
     assert.equal((await call(proxy, '/targets', { headers })).status, 403)
+    assert.equal((await call(proxy, '/close-browser', { method: 'POST', headers })).status, 403)
   }
   assert.equal(evaluated.length, 0)
 
