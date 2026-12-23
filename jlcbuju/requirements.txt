@@ -1,2 +1,5 @@
-numpy>=1.26,<3
-scikit-image>=0.23,<1
+shapely>=2.0,<3
+numpy>=1.24,<3
+pillow>=9
+# 可选：导出丝印图、比对原理图 PDF 时才需要
+# pymupdf>=1.23

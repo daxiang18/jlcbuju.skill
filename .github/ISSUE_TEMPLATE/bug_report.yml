@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: 提交前请去掉工程标识、账号信息和真实试题，只贴能公开的最小样例。
+      value: 提交前请去掉工程标识、账号信息和不能公开的工程内容，只贴最小样例。
   - type: input
     id: version
     attributes:
@@ -17,12 +17,13 @@ body:
     attributes:
       label: 哪一部分
       options:
-        - 布局与网格布线 plan.py
-        - 逐脚比对 compare.py
-        - 只读接入 connect.mjs
-        - 实验功能 setup、layout、practice、teardrop
-        - 技能正文或对话版
-        - 安装与客户端兼容
+        - 连接嘉立创（connect）
+        - 规则、板框、布局（setup、place、topo）
+        - 布线（hplib、maze）
+        - 铺铜、泪滴、丝印（pours、silk）
+        - 审板、DRC、核对（audit、drc、sch、persist）
+        - 豆包对话版
+        - 安装和助手兼容
         - 文档
     validations:
       required: true
@@ -30,12 +31,12 @@ body:
     id: environment
     attributes:
       label: 环境
-      description: 操作系统、Python 和 Node.js 版本、AI 客户端名称与版本、嘉立创 EDA 版本及网页版或桌面版
+      description: 操作系统、Python 和 Node.js 版本、AI 客户端名称与版本、嘉立创EDA 版本、桌面还是网页版
   - type: textarea
     id: steps
     attributes:
       label: 复现步骤
-      description: 运行的命令和最小输入 JSON
+      description: 运行的命令、board.json 里相关的几行、完整报错
       render: text
     validations:
       required: true

@@ -2,164 +2,161 @@
 
 # jlcbuju.skill
 
-**嘉立创 EDA 专业版 · AI 全流程画板 & 审板技能**
+**让 AI 连上你的嘉立创EDA，帮你画板、审板**
 
-直接连上你打开的嘉立创工程（网页版 / 桌面版），让 AI 帮你**一键审板排错、做布局与双层 45° 自动布线、铺铜加泪滴**；<br>没装电脑客户端也能用豆包纯对话版，照着实战清单一步步画完。
+布局、布线、铺铜、加泪滴、排丝印，一直做到官方 DRC 清零；<br>也能只看不改，告诉你画好的板子哪里有问题。
 
-[![版本](https://img.shields.io/badge/v0.5.0-release-14695d)](https://github.com/daxiang18/jlcbuju.skill/releases/tag/v0.5.0)
+[![版本](https://img.shields.io/badge/v1.0.0-14695d)](https://github.com/daxiang18/jlcbuju.skill/releases/tag/v1.0.0)
 [![测试](https://github.com/daxiang18/jlcbuju.skill/actions/workflows/validate.yml/badge.svg)](https://github.com/daxiang18/jlcbuju.skill/actions/workflows/validate.yml)
 [![许可证](https://img.shields.io/badge/license-MIT-334155)](LICENSE)
 
-[三步装好](#怎么装二选一)　·　[三种用法](#三种用法打开就能干活)　·　[常见问题](#常见问题)　·　[进群交流](#进群交流)
+[三步用起来](#三步用起来)　·　[做到什么程度](#现在做到什么程度)　·　[常见问题](#常见问题)　·　[进群交流](#进群交流)
 
-<img src="assets/pcb-workflow-v05.svg" width="840" alt="嘉立创 EDA 专业版双层 45 度布线与一键审板效果示意">
+<img src="assets/demo-before-after.png" width="900" alt="示例板前后对比：开始时器件乱放、官方 DRC 75 条错误，完成后官方 DRC 0">
+
+*仓库自带的示例板，在真实的嘉立创EDA V4.1.128 里从头做到尾。[工程文件](demo)可以下载打开看。*
 
 </div>
 
----
+## 它能帮你干什么
 
-## 三种用法，打开就能干活
-
-不管你是画自己的开发板、做课设，还是备考 PCB 证书，直接按你现在卡在哪一步选就行：
-
-| 模式 | 你直接怎么用 | AI 背后帮你干什么 |
+| 你想做的事 | 直接跟 AI 说 | 会不会改你的工程 |
 | --- | --- | --- |
-| **模式 A · 一键审板 & DRC 排错**（只读，不改原板） | 打开你的嘉立创工程，直接说「帮我审一下这块板 / 看看 DRC 报错怎么改」 | 直连嘉立创导出真板数据，自动查 **10 大高频问题**（DRC 归类、重孔、板外孔、直角/锐角、断头线、线宽超焊盘、盘中孔、信号过孔超标、补孔假断连、逐脚错网），输出带坐标的中文报告 |
-| **模式 B · 辅助布局 & 双层 45° 自动布线** | 建好练习副本，让 AI 协助排布局、走线、铺铜、加泪滴 | 按真实 mil 焊盘几何 + **双层 45° 自动换层寻路**先离线算好，确认无冲突后再写回嘉立创，自动铺铜、加泪滴并重开复核 |
-| **模式 C · 豆包 / 手机纯对话带练** | 复制 `jlcbuju-chat.txt` 发给豆包，再发题目、截图或报错 | 按实战顺序带你列要求清单、给分区布局思路、逐脚对网表、按轻重缓急改 DRC |
+| **画板** | 「原理图画好了，帮我布局布线，做到 DRC 清零」 | 会，每一步先给你看再动手 |
+| **审板** | 「看看这块板有什么问题，先改哪几处」 | 不会，只读，出一份带坐标的报告 |
+| **请教** | 「这块板布局怎么摆？要注意什么？」 | 不会，只给建议 |
 
----
+也可以只让它干其中一段，比如只布线、只排丝印、只查有没有接错线。
 
-## 怎么装（二选一）
+## 它和一般的自动布线有什么不同
 
-看你平时用什么 AI，只走对应的一条路就行：
+1. **先算好，再动手。** 走线先在电脑里离线算，间距、拐角、过孔数一个冲突都没有，才写进你的工程。
+2. **一步一检查。** 布局没过不布线，布线没过不铺铜，不会做到最后才发现前面错了。
+3. **以嘉立创官方 DRC 为准。** 而且会把工程关掉重开再查一遍，确认真的存上了。
+4. **锁定工程。** 只对你指定的那个工程操作，窗口切到别的板子会自动停下。
 
-### 路线 1：豆包 / 网页聊天（30 秒搞定，不用装软件）
+## 三步用起来
 
-1. 下载这一个文件：[jlcbuju-chat.txt](https://github.com/daxiang18/jlcbuju.skill/releases/download/v0.5.0/jlcbuju-chat.txt)
-2. 全选复制里面的文字，在豆包里**新开一个对话，粘贴发送**。
-3. 接着把你的题目要求、板框尺寸或 DRC 报错发给它，直接开聊。
+### 第一步：下载，放进 AI 助手
 
-> 建议：在豆包里把这段文字存成自定义「智能体」，以后不用每次重复粘贴。
+下载 [jlcbuju.zip](https://github.com/daxiang18/jlcbuju.skill/releases/download/v1.0.0/jlcbuju.zip)，解压出 `jlcbuju` 文件夹，整个放进你用的助手的技能目录，然后重启助手：
 
-### 路线 2：电脑端 AI 助手（WorkBuddy / Claude Code / Codex）
+| 你用的助手 | 放到这里（Windows） |
+| --- | --- |
+| WorkBuddy | `C:\Users\你的用户名\.workbuddy\skills\` |
+| Claude Code | `C:\Users\你的用户名\.claude\skills\` |
+| Codex | `C:\Users\你的用户名\.codex\skills\` |
 
-装在电脑上才能直接连嘉立创 EDA、跑一键审板和双层自动布线。
+只用豆包、或者在手机上聊？下载 [jlcbuju-chat.txt](https://github.com/daxiang18/jlcbuju.skill/releases/download/v1.0.0/jlcbuju-chat.txt)，全文复制发给它就行。它能教你怎么做、帮你分析报错，但连不了嘉立创。
 
-1. 下载安装包：[jlcbuju.zip](https://github.com/daxiang18/jlcbuju.skill/releases/download/v0.5.0/jlcbuju.zip)（支持直接导入 `.skill` 的客户端也可以下 [jlcbuju.skill](https://github.com/daxiang18/jlcbuju.skill/releases/download/v0.5.0/jlcbuju.skill)，内容完全一样）
-2. 解压出 `jlcbuju` 文件夹，整个放进你客户端的技能目录：
+### 第二步：检查环境
 
-   | 客户端 | 技能目录（Windows） |
-   | --- | --- |
-   | **WorkBuddy** | `C:\Users\你的用户名\.workbuddy\skills\` |
-   | **Claude Code** | `C:\Users\你的用户名\.claude\skills\` |
-   | **Codex** | `C:\Users\你的用户名\.codex\skills\` |
+跟助手说一句：
 
-3. **重启客户端**就装好了。详细说明见 [docs/INSTALL.md](docs/INSTALL.md)。
+> 用 jlcbuju 检查一下环境，缺什么帮我装上，再跑一遍自检。
 
----
+它需要 Python 3.9 以上和三个常用的库。看到「全部通过」就好了。
 
-## 装好以后直接这么说
+### 第三步：打开嘉立创，开工
 
-不用背命令，像跟同事说话一样直接下指令：
+用嘉立创EDA专业版打开你的工程，然后跟助手说你要干什么：
 
-- **一键审板 & 看 DRC：**
-  > 连上我打开的嘉立创网页版，把当前 PCB 导出来做一次全面审板，重点看 DRC 报错、重孔、直角和断头线，告诉我先改哪几处。
-- **逐脚查错网：**
-  > 把当前 PCB 的逐脚网表导出来，跟我这份原理图引脚表逐脚比对，告诉我哪只脚接错了。
-- **规划布局 & 双层布线：**
-  > 板框 100×50mm，2 层板，先把固定接口锁住，按电源/主控/时钟/接口分区布局，再跑一遍双层 45° 布线规划，先给我看结果再写回。
-- **刚拿到需求 / 题面：**
-  > 这是我的需求（贴上来），先帮我理一张硬性要求清单，把容易踩坑的地方标出来。
+> 连上我打开的嘉立创工程，先把这块板审一遍，告诉我最该先改的三处。
 
----
+> 这块板 50×36 毫米，Type-C 在下边，排针在右边，位置都定死了。帮我把剩下的器件摆好，先给我看图。
 
-## 核心能力与常用命令（电脑端）
+> 布局我确认了，开始布线。信号线最细 8 mil，电源 20 mil，DRC 要清零。
 
-平时直接跟 AI 说就行，它会自动调这些脚本；你也可以自己跑：
+> 铺铜、加泪滴、排丝印，最后关掉重开检查一遍，给我一份设计说明。
 
-```sh
-# 1. 一键环境体检 & 跑通全部离线自检（审板 + 逐脚比对 + 双层 45° 布线）
+**桌面客户端 V4.1.70 以上不用装任何扩展。** 用网页版的，助手会打开一个单独的浏览器窗口，你登录一次就行。更细的说明在 [安装说明](docs/INSTALL.md)。
+
+## 现在做到什么程度
+
+下面都是在真实的嘉立创EDA V4.1.128 上测的，不是模拟。详细记录见 [验收表](docs/ACCEPTANCE.md)。
+
+| 功能 | 桌面客户端 | 网页版 |
+| --- | --- | --- |
+| 连接、读取、审板 | ✅ 测过 | ✅ 测过 |
+| 设规则、画板框、摆器件 | ✅ 测过 | 同一套代码，还没在网页版重测 |
+| 布线、过孔、铺铜、缝合孔 | ✅ 测过 | 同一套代码，还没在网页版重测 |
+| 加泪滴 | ✅ 测过（仅 Windows） | 同一套代码，还没在网页版重测 |
+| 丝印、导出图 | ✅ 测过 | 同一套代码，还没在网页版重测 |
+| 保存、关掉重开核对 | ✅ 测过 | 同一套代码，还没在网页版重测 |
+
+几句实话：
+
+- **适合两层板。** 开发板、转接板、电源小板这类。四层以上能审，但很多检查要人看；高速差分、阻抗不在范围内。
+- **AI 摆的位置要你确认。** 接口朝哪边、插头插不插得进去，它会先出图问你。
+- **示例板没有打样过。** 它只用来证明流程走得通。你自己的板子打样前，请照常检查。
+
+## 自己动手试一遍
+
+不连嘉立创，先确认脚本能用：
+
+~~~sh
 python jlcbuju.py doctor
 python jlcbuju.py demo out
+~~~
 
-# 2. 直连嘉立创 EDA（只读，不改原工程；桌面版把 web 换成 desktop）
-node scripts/connect.mjs web dump > board.json       # 导出完整 PCB 数据
-python scripts/audit.py board.json --out audit.md    # 一键出中文审板报告
-node scripts/connect.mjs web drc                     # 拉取完整 DRC 明细
-node scripts/connect.mjs web netlist > pcb_net.json  # 导出逐脚网表，配合 compare.py 查错网
-
-# 3. 练习副本自动布局 + 双层 45° 布线 + 铺铜 + 泪滴（详见 references/practice.md）
-python scripts/layout.py route placed.json rules.json candidate.json
-```
-
-网页版和桌面版怎么连接看 [连接说明](jlcbuju/references/connect.md)，写入流程看 [写入说明](jlcbuju/references/practice.md)。
-
----
+想完整体验，下载 [demo](demo) 里的起始工程，用嘉立创打开，照着 [示例板教程](jlcbuju/examples/demo-board/README.md) 一步步做到 DRC 0。
 
 ## 常见问题
 
-- **要钱吗？**
-  完全免费，MIT 协议开源。
-- **会不会把我的正式工程改坏？**
-  审板、读 DRC、导网表全部是**只读操作**，绝对不改工程。写入功能默认只认名字以 `JLCBUJU-TEST-` 开头的副本，而且必须显式加 `--apply` 才会落盘。
-- **为什么电脑端比豆包强那么多？**
-  豆包只能纯聊天分析你发过去的文字和截图；电脑端助手可以直接连本机嘉立创 EDA，一键导全板数据、跑自动审板和双层 45° 布线。
-- **考试能用吗？**
-  是否允许用 AI 以当次考试或课程规定为准，本工具不替人代考，也不包含任何真题（详见 [开源范围](docs/SCOPE.md)）。
+**要钱吗？** 不要，开源免费，MIT 协议。
 
----
+**会把我的工程改坏吗？** 审板只读，不改任何东西。画板时每次写入前先预览，改规则前自动备份。第一次用建议先另存一份副本练手。
+
+**会不会自动下单？** 不会，下单接口被拦掉了，打样你自己在界面里点。
+
+**豆包能连嘉立创吗？** 不能。豆包只能聊天，要连嘉立创得用装在电脑上的助手。
+
+**旧版客户端能用吗？** V3.x 要另外装扩展，步骤在 [连接说明](jlcbuju/references/connect.md)。建议升级到 V4.1。
+
+**我的工程数据会传到哪里？** 脚本只和本机的嘉立创通信，不往外发。但你用的 AI 助手会看到它读出来的内容，保密的板子请先想清楚。
+
+**里面有没有考试真题？** 没有。例子都是自己编的，原因见 [开源范围](docs/SCOPE.md)。
 
 ## 进群交流
 
-画板遇到坑、连接嘉立创有问题，或者想一起聊 AI 辅助 PCB 设计，欢迎进群交流（公开发问前记得去掉账号和敏感工程信息），也可以直接提 [Issue](https://github.com/daxiang18/jlcbuju.skill/issues/new/choose)。
+画板卡住了、装不上、想一起聊怎么用 AI 画板，进群直接问。发问前记得把账号和不能公开的工程信息去掉。也可以提 [Issue](https://github.com/daxiang18/jlcbuju.skill/issues/new/choose)。
 
 | QQ 群 · pcb 设计 ai 开发交流 | 微信 · 乐呵洋仔 | QQ · daxiang |
 | :---: | :---: | :---: |
 | <img src="assets/qq-group.png" width="220" alt="QQ 群二维码"> | <img src="assets/wechat.png" width="220" alt="微信二维码"> | <img src="assets/qq.png" width="220" alt="QQ 二维码"> |
 | 群号 `426883554`<br>进群验证填 **pcb** | 微信扫一扫 | QQ `2066927727` |
 
----
-
-## 给想参与开发的人
+## 给想改代码的人
 
 <details>
-<summary>目录结构、测试与打包命令（点开看）</summary>
+<summary>目录结构、测试和打包（点开看）</summary>
 
 ~~~text
-jlcbuju/                技能本体（发布包只打这个目录）
-  SKILL.md              AI 助手核心指令（三大模式）
-  CHAT.txt              豆包等纯聊天客户端对话版
-  jlcbuju.py            统一入口：demo 自检 / doctor 体检 / 子命令转发
-  scripts/
-    connect.mjs         网页版 & 桌面版只读接入（info / dump / drc / netlist）
-    audit.py            离线一键审板引擎（10 项几何/过孔/DRC 检查，出中文报告）
-    layout.py           真实 mil 布局避让 + 双层 45° 自动换层布线引擎
-    compare.py          逐脚网表比对（定位缺脚/多脚/错网）
-    practice.mjs        练习副本快照、写回、铺铜、重铺、DRC、保存
-    setup.py            环境检查与启动辅助
-    teardrop.ps1        桌面端泪滴菜单辅助
-    plan.py             轻量网格草案（兼容保留）
-  references/           实战检查清单、连接说明、写入说明、数据格式
-  examples/             离线自检用合成板、审板样例与网表样例
-tests/                  Python 与 Node 单元测试
-tools/build.py          白名单打包、防泄露扫描与解压自检
+jlcbuju/                技能本体，发布包只打这个目录
+  SKILL.md              给 AI 助手看的正文：三种模式、八个阶段、验收条件
+  CHAT.txt              豆包等聊天助手用的版本
+  jlcbuju.py            统一入口：doctor、demo、各脚本的短名字
+  scripts/              连接、布局、布线、铺铜、丝印、DRC、审板、落盘核对
+  references/           每个阶段的做法、约束字段、接口和版本差异
+  examples/demo-board/  示例板的配置、布线脚本和前后数据
+demo/                   示例板的嘉立创工程（起始和成品）
+tests/                  Python 和 Node 测试
+tools/build.py          打包并检查发布包
 docs/                   安装说明、验收表、开源范围
 ~~~
 
-本地跑测试与打包：
-
 ~~~sh
-python -m unittest -v
+python -m pip install -r jlcbuju/requirements.txt
+python -m unittest
 npm install --no-save --ignore-scripts ws@8
-node --test tests/test_connect.mjs
+node --test tests/test_web.mjs
 python tools/build.py
 ~~~
 
-更新记录见 [CHANGELOG.md](CHANGELOG.md)，测试验收见 [验收表](docs/ACCEPTANCE.md)，贡献指南见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+参与方式见 [贡献指南](CONTRIBUTING.md)，安全相关见 [安全说明](SECURITY.md)，改了什么见 [更新日志](CHANGELOG.md)，进度在 [项目看板](https://github.com/users/daxiang18/projects/1)。
 
 </details>
 
 ## 许可证
 
-代码和文档以 [MIT](LICENSE) 许可证开源。二维码仅用于联系作者与加群，不在授权范围内。本项目与嘉立创及任何考试主办方无合作或授权关系。
+代码和文档用 [MIT](LICENSE)，参考过的开源项目见 [NOTICE](NOTICE)。二维码只用来联系作者和进群，不在授权范围内。本项目和嘉立创没有合作或授权关系。

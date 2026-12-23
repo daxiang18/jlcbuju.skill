@@ -1,15 +1,14 @@
 node_modules/
-preview/
 __pycache__/
 dist/
+.venv/
+.env*
+# 工作目录和真实工程不进仓库，示例工程以 zip 放在 demo/
+_work/
 *.epro2
 *.eprj3
 *.epcb2
+*.esch2
 *.epru
-.env*
-.venv/
-results/
-board.json
-placed.json
-candidate.json
-placement.json
+connection.json
+rules_backup_*.json

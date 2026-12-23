@@ -6,29 +6,30 @@ on:
 permissions:
   contents: read
 jobs:
-  validate:
-    runs-on: ubuntu-latest
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.9" }
+          - { os: ubuntu-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.12" }
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Offline tests without optional libraries
-        run: python -m unittest -v
-      - name: Install optional router libraries
-        run: python -m pip install -r jlcbuju/requirements.txt
-      - name: Full Python tests
-        run: python -m unittest -v
-      - name: Node tests
+      - name: Install
         run: |
+          python -m pip install -r jlcbuju/requirements.txt
           npm install --no-save --ignore-scripts ws@8
-          node --test tests/test_connect.mjs
+      - name: Python tests
+        run: python -m unittest -v
+      - name: Web channel tests
+        run: node --test tests/test_web.mjs
       - name: Build and smoke-test the bundle
         run: python tools/build.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: jlcbuju
-          path: dist/

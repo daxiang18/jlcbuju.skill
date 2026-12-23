@@ -1,0 +1,196 @@
+{
+ "name": "示例板：Type-C 供电的单片机最小系统",
+ "_说明": "本技能自带的示例配置，自编电路。坐标 mm，原点在板框左下角。",
+ "board": {
+  "width": 50,
+  "height": 36,
+  "radius": 2,
+  "outline_width": 0.254
+ },
+ "rules": {
+  "track_clearance_mil": 6,
+  "track_min_mil": 8,
+  "track_default_mil": 8,
+  "pwr_rule": {
+   "name": "PWR",
+   "default_mil": 20,
+   "min_mil": 10
+  },
+  "net_class": {
+   "name": "PWR_Class",
+   "nets": [
+    "VBUS",
+    "3V3",
+    "GND"
+   ],
+   "color": [
+    255,
+    0,
+    0
+   ]
+  },
+  "via": {
+   "outer_min_mil": 24,
+   "inner_min_mil": 12,
+   "set_default": true
+  }
+ },
+ "via_mm": {
+  "hole": 0.3048,
+  "dia": 0.6096
+ },
+ "clearance_mm": {
+  "track": 0.1524,
+  "pad": 0.152,
+  "hole": 0.176,
+  "edge": 0.3
+ },
+ "mounting_hole_prefixes": [
+  "MH"
+ ],
+ "fixed": [
+  {
+   "ref": "MH1",
+   "x": 3,
+   "y": 33,
+   "rot": 0,
+   "lock": true,
+   "group": "安装孔"
+  },
+  {
+   "ref": "MH2",
+   "x": 47,
+   "y": 33,
+   "rot": 0,
+   "lock": true,
+   "group": "安装孔"
+  },
+  {
+   "ref": "MH3",
+   "x": 3,
+   "y": 3,
+   "rot": 0,
+   "lock": true,
+   "group": "安装孔"
+  },
+  {
+   "ref": "MH4",
+   "x": 47,
+   "y": 3,
+   "rot": 0,
+   "lock": true,
+   "group": "安装孔"
+  },
+  {
+   "ref": "J1",
+   "x": 14,
+   "y": 3.2,
+   "rot": 180,
+   "lock": true,
+   "group": "Type-C（口朝下板边）"
+  },
+  {
+   "ref": "H1",
+   "x": 45,
+   "y": 18,
+   "rot": 0,
+   "lock": true,
+   "group": "排针"
+  }
+ ],
+ "power_nets": [
+  "3V3",
+  "GND",
+  "VBUS"
+ ],
+ "top_only_nets": [
+  "CC1",
+  "CC2"
+ ],
+ "signal_via_budget": 2,
+ "pours": [
+  {
+   "net": "GND",
+   "layer": 1,
+   "name": "GND_TOP"
+  },
+  {
+   "net": "GND",
+   "layer": 2,
+   "name": "GND_BOTTOM"
+  }
+ ],
+ "decaps": [
+  {
+   "cap": "C1",
+   "ref": "U1",
+   "pin": "3"
+  },
+  {
+   "cap": "C2",
+   "ref": "U1",
+   "pin": "5"
+  },
+  {
+   "cap": "C3",
+   "ref": "U2",
+   "pin": "9"
+  }
+ ],
+ "crystals": [],
+ "silk": {
+  "font": "Arial",
+  "size_mil": 45,
+  "line_width_mil": 6,
+  "rotations": [
+   0,
+   90
+  ],
+  "layer": 3,
+  "hide_designators": [
+   "MH1",
+   "MH2",
+   "MH3",
+   "MH4"
+  ],
+  "texts": [
+   {
+    "text": "USB 5V",
+    "x": 21.5,
+    "y": 2.2,
+    "rot": 0
+   }
+  ],
+  "near_part_texts": [
+   {
+    "text": "RESET",
+    "ref": "SW1",
+    "side": "bottom",
+    "rot": 0,
+    "gap": 1.0
+   }
+  ],
+  "header_labels": [
+   {
+    "ref": "H1",
+    "side": "left"
+   },
+   {
+    "ref": "H2",
+    "side": "bottom"
+   }
+  ],
+  "designator_overrides": {
+   "J1": [
+    20.2,
+    4.9,
+    0
+   ]
+  }
+ },
+ "widths_mm": {
+  "signal_min": 0.2032,
+  "power_min": 0.254,
+  "power_preferred": 0.508
+ }
+}

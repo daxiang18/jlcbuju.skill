@@ -1,0 +1,17 @@
+jlcbuju.skill
+Copyright (c) 2026 daxiang18
+MIT License，见 LICENSE。
+
+参考与致谢
+
+- web-access（一泽Eze，MIT，https://github.com/eze-is/web-access）
+  网页端通道 scripts/web_cdp_proxy.mjs 的「保持一条浏览器调试长连接、按标签页建会话」的做法参考了其中的 cdp-proxy。
+
+- easyeda-eprj3 技能（easyeda-eprj3-skill contributors，MIT）
+  demo 目录里的示例工程用它生成工程骨架，工程文件中含它自带的符号和封装模板。
+
+- 画板习惯中的部分经验来自公开文章和项目：kicad-pcb-ai-workflow（jackwang988，MIT）、
+  公众号文章《从丝印重叠到布局整齐，我给 AI 补了一份画板指南！》，内容均已用自己的话重写。
+
+没有随包分发、需要时由用户自行安装的：嘉立创EDA专业版、Run API Gateway 扩展、easyeda-api 技能、
+shapely、numpy、pillow、pymupdf（可选，AGPL）、ws（仅测试用）。
